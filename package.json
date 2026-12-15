@@ -1,0 +1,37 @@
+{
+  "name": "dsh-zotero-reader",
+  "version": "0.1.6",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YaleShaw-XY/dsh-zotero-reader.git"
+  },
+  "type": "module",
+  "description": "Zotero reader bridge for DeepSeek Harness: a sidebar chat bound to the paper you are reading, selection/screenshot questions, and markdown-safe item notes.",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "src",
+    "locale"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

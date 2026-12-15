@@ -1,0 +1,15 @@
+# dsh-zotero-reader bundle patch.
+#
+# Host half:
+#   * registers the model-side zotero_* tools (they call the Zotero plugin's
+#     local HTTP endpoints on 127.0.0.1:23119),
+#   * registers the /dsh-zotero/api/* routes the Zotero plugin calls to open a
+#     session, ask a question and pick up the authenticated GUI URL,
+#   * injects the Zotero guidance system-prompt section for sessions created
+#     inside the plugin's own workspace.
+# Browser half (client.js): turns `#session=<id>` hash navigation into a real
+# uiWorkspace.openSession() call, so the Zotero sidebar can switch sessions
+# without reloading the SPA.
+- insert:
+    - id: dsh-zotero-reader
+      name: dsh-zotero-reader
